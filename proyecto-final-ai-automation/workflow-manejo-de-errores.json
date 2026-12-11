@@ -1,0 +1,96 @@
+{
+  "name": "Doble Feta - Manejo de errores",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e0000000-0001-4000-8000-000000000001",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1sU4bHjPKW031I7iblWJNY381t93Mztl05_h_W6KEjk4",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Errores",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Fecha": "={{ $now.setZone('America/Argentina/Buenos_Aires').toFormat('dd/MM/yyyy HH:mm') }}",
+            "Origen": "=Error Trigger: {{ $json.workflow.name }} / nodo {{ $json.execution.lastNodeExecuted }}",
+            "Detalle": "={{ $json.execution.error.message }}",
+            "Mensaje del cliente": "=Ver ejecución: {{ $json.execution.url }}",
+            "Acción tomada": "Error no previsto registrado para revisión manual"
+          },
+          "matchingColumns": [],
+          "schema": [
+            { "id": "Fecha", "displayName": "Fecha", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false },
+            { "id": "Origen", "displayName": "Origen", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false },
+            { "id": "Detalle", "displayName": "Detalle", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false },
+            { "id": "Mensaje del cliente", "displayName": "Mensaje del cliente", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false },
+            { "id": "Acción tomada", "displayName": "Acción tomada", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true, "removed": false }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "e0000000-0002-4000-8000-000000000002",
+      "name": "Registrar en pestaña Errores",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [260, 0],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LthgbHwUCZUzDMrM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Manejo de errores global\nSe dispara cuando el workflow principal falla por un error no previsto (por ejemplo, la API de Google no responde después de los reintentos). Registra el workflow, el nodo y el mensaje en la pestaña **Errores** para que Matias lo revise.",
+        "height": 300,
+        "width": 520,
+        "color": 3
+      },
+      "id": "e0000000-0003-4000-8000-000000000003",
+      "name": "Nota",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-80, -180]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Registrar en pestaña Errores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Argentina/Buenos_Aires"
+  },
+  "versionId": "5060823c-2888-42fa-a32b-a242ec250260",
+  "meta": {},
+  "id": "vnoR1hBewHsb7z0d",
+  "tags": []
+}
